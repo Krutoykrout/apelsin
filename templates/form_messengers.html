@@ -1,0 +1,9 @@
+<div class="form-messengers">
+    <div class="form-messengers-label"><span>Или напишите нам напрямую</span></div>
+    <div class="form-messengers-grid">
+        {% if max_chat_url %}
+        <a class="form-messenger messenger-max" href="{{ max_chat_url }}" target="_blank" rel="noopener noreferrer" data-goal="click_max"><img src="{{ url_for('static', filename='images/messenger-max.svg') }}" alt="" width="26" height="26"><span>MAX</span></a>
+        {% endif %}
+        <a class="form-messenger messenger-whatsapp" href="https://wa.me/79535720099" target="_blank" rel="noopener noreferrer" data-goal="click_whatsapp"><img src="{{ url_for('static', filename='images/messenger-whatsapp.svg') }}" alt="" width="26" height="26"><span>WhatsApp</span></a>
+    </div>
+</div>

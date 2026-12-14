@@ -1,0 +1,450 @@
+{% extends "base.html" %}
+
+{% block meta_robots %}<meta name="robots" content="index, follow">{% endblock %}
+{% block canonical %}<link rel="canonical" href="{{ site_domain|default('https://apelsin-taxi.ru') }}/">{% endblock %}
+
+{% block extra_head %}
+<meta name="keywords" content="работа водителем такси, подключение к таксопарку, работа в такси на своём авто">
+{% endblock %}
+
+{% block content %}
+        <!-- HERO -->
+        <section class="hero">
+            <div class="container">
+                <div class="hero-tag">
+                    <span class="hero-tag-pulse"></span>
+                    Набор водителей открыт
+                </div>
+                <h1>Работа в такси на личном автомобиле</h1>
+                <p class="hero-sub">Подключайтесь к таксопарку Апельсин. Начинайте работать БЕЗ КОМИССИИ парка! Подробности акции уточняйте при подключении.</p>
+                <div class="hero-actions">
+                    <button data-open-form class="btn btn-y btn-lg">Начать зарабатывать &rarr;</button>
+                    <a href="#how" class="btn btn-ghost btn-lg">Как это работает</a>
+                </div>
+            </div>
+            <div class="container">
+                <div class="hero-visual">
+                    <img src="{{ url_for('static', filename='images/driver_yandex-taxi.webp') }}" alt="Водитель Яндекс Такси за рулём" loading="eager" onerror="this.style.background='linear-gradient(135deg,#1A1500,#111)';this.style.minHeight='300px';">
+                </div>
+            </div>
+        </section>
+        <!-- MARQUEE -->
+        <section class="marquee" aria-hidden="true">
+            <div class="marquee-track">
+                <div class="marquee-item"><span class="marquee-sep"></span>Без комиссии парка
+                </div>
+                <div class="marquee-item"><span class="marquee-sep"></span>Выплаты каждый день
+                </div>
+                <div class="marquee-item"><span class="marquee-sep"></span>Свободный график
+                </div>
+                <div class="marquee-item"><span class="marquee-sep"></span>Подключение за 15 минут
+                </div>
+                <div class="marquee-item"><span class="marquee-sep"></span>Работа на своём авто
+                </div>
+                <div class="marquee-item"><span class="marquee-sep"></span>Поддержка 24/7
+                </div>
+                <div class="marquee-item"><span class="marquee-sep"></span>Бонусы за активность
+                </div>
+                <div class="marquee-item"><span class="marquee-sep"></span>Работаем по всей России
+                </div>
+                <div class="marquee-item"><span class="marquee-sep"></span>Без комиссии парка
+                </div>
+                <div class="marquee-item"><span class="marquee-sep"></span>Выплаты каждый день
+                </div>
+                <div class="marquee-item"><span class="marquee-sep"></span>Свободный график
+                </div>
+                <div class="marquee-item"><span class="marquee-sep"></span>Подключение за 15 минут
+                </div>
+                <div class="marquee-item"><span class="marquee-sep"></span>Работа на своём авто
+                </div>
+                <div class="marquee-item"><span class="marquee-sep"></span>Поддержка 24/7
+                </div>
+                <div class="marquee-item"><span class="marquee-sep"></span>Бонусы за активность
+                </div>
+                <div class="marquee-item"><span class="marquee-sep"></span>Работаем по всей России
+                </div>
+            </div>
+        </section>
+        <!-- STATS -->
+        <section class="stats">
+            <div class="container">
+                <div class="stats-grid stagger">
+                    <div class="stat-card reveal">
+                        <div class="stat-val"><span class="yellow">0%</span>
+                        </div>
+                        <div class="stat-label">комиссия парка по акции</div>
+                    </div>
+                    <div class="stat-card reveal">
+                        <div class="stat-val">150K+</div>
+                        <div class="stat-label">₽/мес доход</div>
+                    </div>
+                    <div class="stat-card reveal">
+                        <div class="stat-val">15 мин.</div>
+                        <div class="stat-label">подключение</div>
+                    </div>
+                    <div class="stat-card reveal">
+                        <div class="stat-val">24/7</div>
+                        <div class="stat-label">поддержка</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- FEATURES BENTO -->
+        <section class="features" id="features">
+            <div class="container">
+                <div class="section-label reveal">Преимущества</div>
+                <h2 class="section-title reveal">Почему водители<br>выбирают нас</h2>
+                <p class="section-desc reveal">Подключение через наш парк — это понятные условия, помощь с документами и стабильная поддержка на линии.</p>
+                <div class="bento stagger">
+                    <div class="bento-card bento-wide reveal">
+                        <div class="big-number">0%</div>
+                        <h3>Начинайте работать БЕЗ КОМИССИИ парка!</h3>
+                        <p>Подробности акции уточняйте при подключении. Подключаем только парковых самозанятых и ИП.</p>
+                    </div>
+                    <div class="bento-card reveal">
+                        <div class="bento-icon bento-icon-g"><span class="material-symbols-rounded">bolt</span>
+                        </div>
+                        <h3>Мгновенные выплаты</h3>
+                        <p>Вывод на карту в любое время. Без задержек, без минимальной суммы. Заработали — вывели.</p>
+                    </div>
+                    <div class="bento-card reveal">
+                        <div class="bento-icon bento-icon-b"><span class="material-symbols-rounded">calendar_month</span>
+                        </div>
+                        <h3>Свой график</h3>
+                        <p>Час, два или полная смена. Утром, ночью, в выходные. Нет обязательных смен — работайте когда хотите.</p>
+                    </div>
+                    <div class="bento-card reveal">
+                        <div class="bento-icon bento-icon-y"><span class="material-symbols-rounded">shield</span>
+                        </div>
+                        <h3>Поддержка рядом</h3>
+                        <p>Круглосуточная помощь: документы, настройка, спорные ситуации. Не бросим.</p>
+                    </div>
+                    <div class="bento-card reveal">
+                        <div class="bento-icon bento-icon-r"><span class="material-symbols-rounded">redeem</span>
+                        </div>
+                        <h3>Бонусы и повышенные тарифы</h3>
+                        <p>Дополнительные начисления за активность, час пик и выполнение плана. Больше ездите — больше получаете.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- HOW -->
+        <section class="how" id="how">
+            <div class="container">
+                <div class="section-label reveal">Как начать</div>
+                <h2 class="section-title reveal">Три шага — и вы&nbsp;за&nbsp;рулём</h2>
+                <p class="section-desc reveal">Весь процесс онлайн. Без поездок в&nbsp;офис, без&nbsp;очередей, без&nbsp;лишней бюрократии.</p>
+                <div class="steps stagger">
+                    <div class="step reveal">
+                        <div class="step-num">01</div>
+                        <h3>Оставьте заявку</h3>
+                        <p>Имя, телефон, город — 30 секунд. Менеджер перезвонит в&nbsp;течение 5&nbsp;минут и&nbsp;проведёт по&nbsp;всем шагам.</p>
+                        <div class="step-connector">&rarr;</div>
+                    </div>
+                    <div class="step reveal">
+                        <div class="step-num">02</div>
+                        <h3>Загрузите документы</h3>
+                        <p>ВУ, СТС — всё можно сделать онлайн или в мессенджере. Проверка обычно занимает от&nbsp;15&nbsp;минут до&nbsp;пары часов.</p>
+                        <div class="step-connector">&rarr;</div>
+                    </div>
+                    <div class="step reveal">
+                        <div class="step-num">03</div>
+                        <h3>Получайте заказы</h3>
+                        <p>Выходите на линию в Яндекс Про и&nbsp;принимайте заказы. Деньги переведем — сразу на&nbsp;любую карту.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- INCOME -->
+        <section class="income" id="income">
+            <div class="container">
+                <div class="section-label reveal">Заработок</div>
+                <h2 class="section-title reveal">Ваш доход — ваши правила</h2>
+                <p class="section-desc reveal">Никаких потолков. Зарабатывайте столько, сколько готовы ездить. По акции можно начать работу без комиссии парка.</p>
+                <div class="income-hero reveal">
+                    <div class="income-num">от 150 000 <small>₽/мес</small>
+                    </div>
+                    <div class="income-sub">средний заработок водителей</div>
+                    <div class="income-pills">
+                        <div class="income-pill">
+                            <div class="income-pill-val">5 000+ ₽</div>
+                            <div class="income-pill-lbl">за смену 8 часов</div>
+                        </div>
+                        <div class="income-pill">
+                            <div class="income-pill-val">0%</div>
+                            <div class="income-pill-lbl">комиссия парка по акции</div>
+                        </div>
+                        <div class="income-pill">
+                            <div class="income-pill-val">Мгновенно</div>
+                            <div class="income-pill-lbl">вывод на карту</div>
+                        </div>
+                        <div class="income-pill">
+                            <div class="income-pill-val">+20-40%</div>
+                            <div class="income-pill-lbl">тариф в час пик</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- REVIEWS -->
+        <section class="reviews">
+            <div class="container">
+                <div class="section-label reveal">Отзывы</div>
+                <h2 class="section-title reveal">Истории наших водителей</h2>
+                <p class="section-desc reveal">Люди, которые уже зарабатывают.</p>
+                <div class="reviews-grid stagger">
+                    <div class="review reveal">
+                        <div class="review-stars">★★★★★</div>
+                        <p class="review-text">&laquo;Перешёл от другого парка, где комиссия была высокая. За первый месяц получилось заработать 172 тысячи. Ещё сделали приоритет в получении заказов.&raquo;</p>
+                        <div class="review-author">
+                            <div class="review-ava">
+                                <img src="{{ url_for('static', filename='images/driver-alexandr.webp') }}" alt="Александр">
+                            </div>
+                            <div>
+                                <div class="review-name">Александр</div>
+                                <div class="review-info">Водитель, 10 месяцев</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="review reveal">
+                        <div class="review-stars">★★★★★</div>
+                        <p class="review-text">&laquo;Работаю по вечерам после основной работы. 3-4 часа — и 2 500-3 000 на карте. График гибкий, никто не давит. Поддержка всегда помогает, если что-то непонятно.&raquo;</p>
+                        <div class="review-author">
+                            <div class="review-ava">
+                                <img src="{{ url_for('static', filename='images/driver-mihail.webp') }}" alt="Михаил">
+                            </div>
+                            <div>
+                                <div class="review-name">Михаил</div>
+                                <div class="review-info">Водитель, 1.5 года</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="review reveal">
+                        <div class="review-stars">★★★★★</div>
+                        <p class="review-text">&laquo;Подключился за 20 минут, в тот же день уже катал. Боялся бюрократии — а её нет. Документы через приложение, всё быстро. Сейчас стабильно 180-200К в месяц.&raquo;</p>
+                        <div class="review-author">
+                            <div class="review-ava">
+                                <img src="{{ url_for('static', filename='images/driver-dmitrii.webp') }}" alt="Дмитрий">
+                            </div>
+                            <div>
+                                <div class="review-name">Дмитрий</div>
+                                <div class="review-info">Водитель, 2 года</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- REQUIREMENTS -->
+        <section class="reqs" id="signup">
+            <div class="container">
+                <div class="section-label reveal">Требования</div>
+                <h2 class="section-title reveal">Что нужно, чтобы начать</h2>
+                <p class="section-desc reveal">Минимум бумаг — максимум дела.</p>
+                <div class="reqs-layout">
+                    <div class="reqs-list stagger">
+                        <div class="req reveal">
+                            <div class="req-icon"><span class="material-symbols-rounded">id_card</span>
+                            </div>
+                            <div>
+                                <h4>Водительское удостоверение</h4>
+                                <p>Категория B, стаж от 3 лет. Действующее и без ограничений.</p>
+                            </div>
+                        </div>
+                        <div class="req reveal">
+                            <div class="req-icon"><span class="material-symbols-rounded">directions_car</span>
+                            </div>
+                            <div>
+                                <h4>Своё авто</h4>
+                                <p>В хорошем состоянии. Действующее ОСАГО.</p>
+                            </div>
+                        </div>
+                        <div class="req reveal">
+                            <div class="req-icon"><span class="material-symbols-rounded">phone_android</span>
+                            </div>
+                            <div>
+                                <h4>Смартфон</h4>
+                                <p>Android или iPhone для установки приложения Яндекс Про.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="cta-box reveal">
+                        <h3>Всё готово?</h3>
+                        <p>Подключение бесплатное. Менеджер поможет загрузить документы и&nbsp;настроить приложение.</p>
+                        <button data-open-form class="btn btn-y btn-lg">Оставить заявку &rarr;</button>
+                        <div class="cta-box-note">Начинайте работать БЕЗ КОМИССИИ парка! Подробности акции уточняйте при подключении.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- FAQ -->
+        <section class="faq" id="faq">
+            <div class="container">
+                <div class="section-label reveal" style="text-align:center">Вопросы</div>
+                <h2 class="section-title reveal" style="text-align:center">Частые вопросы</h2>
+                <p class="section-desc reveal" style="text-align:center;margin-left:auto;margin-right:auto;">Собрали ответы на всё, что обычно спрашивают перед подключением.</p>
+                <div class="faq-list">
+                    <div class="faq-item reveal">
+                        <button class="faq-q">Какие условия подключения?<span class="faq-toggle">+</span>
+                        </button>
+                        <div class="faq-a">
+                            <div class="faq-a-inner">Начинайте работать БЕЗ КОМИССИИ парка! Подробности акции уточняйте при подключении. Подключаем только парковых самозанятых и ИП.</div>
+                        </div>
+                    </div>
+                    <div class="faq-item reveal">
+                        <button class="faq-q">Сколько можно зарабатывать?<span class="faq-toggle">+</span>
+                        </button>
+                        <div class="faq-a">
+                            <div class="faq-a-inner">Зависит от города и количества часов. В крупных городах при 8-часовой смене водители выходят на 5 000-7 000 ₽ в день, это 150 000+ ₽ в месяц. В часы пик и выходные тариф выше на 20-40%. Активные водители зарабатывают свыше 200 000 ₽.</div>
+                        </div>
+                    </div>
+                    <div class="faq-item reveal">
+                        <button class="faq-q">Как быстро начну получать заказы?<span class="faq-toggle">+</span>
+                        </button>
+                        <div class="faq-a">
+                            <div class="faq-a-inner">Большинство водителей начинают работать в тот же день. Подключение и проверка документов — от 15 минут. После одобрения включаете линию в Яндекс Про и принимаете первый заказ.</div>
+                        </div>
+                    </div>
+                    <div class="faq-item reveal">
+                        <button class="faq-q">Какие документы нужны?<span class="faq-toggle">+</span>
+                        </button>
+                        <div class="faq-a">
+                            <div class="faq-a-inner">Водительское удостоверение категории B (стаж от 3 лет), СТС на автомобиль и полис ОСАГО. Всё загружается через приложение — в офис ехать не нужно.</div>
+                        </div>
+                    </div>
+                    <div class="faq-item reveal">
+                        <button class="faq-q">Есть ли обязательный график?<span class="faq-toggle">+</span>
+                        </button>
+                        <div class="faq-a">
+                            <div class="faq-a-inner">Нет. Вы работаете когда хотите и сколько хотите. Нет обязательных смен, минимального количества заказов или штрафов за простой. Полная свобода.</div>
+                        </div>
+                    </div>
+                    <div class="faq-item reveal">
+                        <button class="faq-q">Как выводить деньги?<span class="faq-toggle">+</span>
+                        </button>
+                        <div class="faq-a">
+                            <div class="faq-a-inner">Вывод на банковскую карту в любое время — моментально. Нет минимальной суммы. Заработали 500 ₽ — можете вывести прямо сейчас.</div>
+                        </div>
+                    </div>
+                    <div class="faq-item reveal">
+                        <button class="faq-q">Какие требования к машине?<span class="faq-toggle">+</span>
+                        </button>
+                        <div class="faq-a">
+                            <div class="faq-a-inner">Исправное техническое и хорошее внешнее состояние, действующие ОСАГО и техосмотр. Марка и класс значения не имеют.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- FINAL CTA -->
+        <section class="final-cta" id="signup-form">
+            <div class="container">
+                <div class="final-card reveal">
+                    <div class="final-layout">
+                        <div class="final-text">
+                            <h2>Начни зарабатывать<br>прямо сейчас</h2>
+                            <p>Оставь заявку и выходи на линию уже сегодня. Тысячи водителей уже&nbsp;с&nbsp;нами.</p>
+                            <div class="final-perks">
+                                <div class="final-perk"><span class="material-symbols-rounded">check_circle</span> Без комиссии парка по акции
+                                </div>
+
+                                <div class="final-perk"><span class="material-symbols-rounded">check_circle</span> Моментальные выплаты
+                                </div>
+                                <div class="final-perk"><span class="material-symbols-rounded">check_circle</span> Поддержка 24/7
+                                </div>
+                            </div>
+                            <div class="final-note">Подробности акции уточняйте при подключении. Подключаем только парковых самозанятых и ИП.</div>
+                        </div>
+                        <div class="final-form">
+                            <div class="form-card">
+                                <h3>Оставить заявку в Таксопарк Апельсин</h3>
+                                <p>Менеджер перезвонит за 5 минут</p>
+                                <form class="application-form" autocomplete="off">
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                                    <div class="form-group">
+                                        <label for="inline-name">Имя</label>
+                                        <input type="text" id="inline-name" name="name" class="form-input ym-disable-keys" placeholder="Ваше имя" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="inline-phone">Телефон</label>
+                                        <input type="tel" id="inline-phone" name="phone" class="form-input ym-disable-keys" data-tel-input placeholder="Введите телефон" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="inline-city">Город</label>
+                                        <input type="text" id="inline-city" name="city" class="form-input ym-disable-keys" placeholder="Ваш город" required>
+                                    </div>
+                                    <label class="form-checkbox">
+                                        <input type="checkbox" name="privacy" checked required>
+                                        <span class="form-checkbox-text">Соглашаюсь с <a href="{{ url_for('privacy') }}">политикой конфиденциальности</a></span>
+                                    </label>
+                                    <button type="submit" class="btn btn-y btn-lg form-submit">Отправить заявку</button>
+                        {% include "form_messengers.html" %}
+                                </form>
+                                <div class="success-message">
+                                    <div class="success-icon">
+                                        <svg viewBox="0 0 40 40">
+                                            <path d="M10 20 L17 27 L30 13"/>
+                                        </svg>
+                                    </div>
+                                    <h4>Заявка отправлена!</h4>
+                                    <p>Менеджер свяжется с вами в ближайшее время.</p>
+                                </div>
+                                <div class="error-message">
+                                    <div class="error-inner">
+                                        <div class="error-icon"><span class="material-symbols-rounded">error</span>
+                                        </div>
+                                        <div class="error-text">
+                                            <h5>Произошла ошибка</h5>
+                                            <p>Попробуйте ещё раз</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- COOKIE BANNER -->
+        <div class="cookie-banner" id="cookieBanner">
+            <div class="cookie-inner">
+                <div class="cookie-text">
+                    Мы используем файлы cookie для улучшения работы сайта. Продолжая использовать сайт, вы соглашаетесь с <a href="{{ url_for('privacy') }}">политикой конфиденциальности</a>.
+                </div>
+                <button class="cookie-accept" id="cookieAccept">Принять</button>
+            </div>
+        </div>
+{% endblock %}
+
+{% block scripts %}
+        <!-- JSON-LD -->
+        <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Работа в такси на личном автомобиле",
+        "description": "Подключение водителей к таксопарку: начните работать без комиссии парка.",
+        "url": "{{ site_domain }}",
+        "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+7-900-123-45-67",
+            "contactType": "customer service",
+            "availableLanguage": "Russian"
+        }
+    }
+    </script>
+        <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            { "@type": "Question", "name": "Какие условия подключения?", "acceptedAnswer": { "@type": "Answer", "text": "Начинайте работать без комиссии парка. Подробности акции уточняйте при подключении. Подключаем только парковых самозанятых и ИП." }},
+            { "@type": "Question", "name": "Сколько можно зарабатывать?", "acceptedAnswer": { "@type": "Answer", "text": "В крупных городах при 8-часовой смене — от 150 000 ₽ в месяц. В час пик тариф выше на 20-40%." }},
+            { "@type": "Question", "name": "Как быстро начну получать заказы?", "acceptedAnswer": { "@type": "Answer", "text": "Подключение от 15 минут. Большинство водителей начинают работать в тот же день." }},
+            { "@type": "Question", "name": "Есть ли обязательный график?", "acceptedAnswer": { "@type": "Answer", "text": "Нет. Полностью свободный график без обязательных смен и штрафов за простой." }}
+        ]
+    }
+    </script>
+        <script src="{{ url_for('static', filename='js/form.js') }}"></script>
+        <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% endblock %}

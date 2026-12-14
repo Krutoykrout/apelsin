@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>{% block title %}Работа в такси на личном автомобиле — Таксопарк Апельсин{% endblock %}</title>
+        <meta name="description" content="{% block description %}Подключение водителей к таксопарку Апельсин: начните работать без комиссии парка, свободный график и выплаты каждый день.{% endblock %}">
+        {% block meta_robots %}<meta name="robots" content="index, follow">{% endblock %}
+        {% block canonical %}<link rel="canonical" href="{{ request.url }}">{% endblock %}
+        {% block og %}
+        <meta property="og:title" content="Работа в такси на личном автомобиле — Таксопарк Апельсин">
+        <meta property="og:site_name" content="Таксопарк Апельсин">
+        <meta property="og:description" content="Начните работать без комиссии парка, свободный график и выплаты каждый день.">
+        <meta property="og:type" content="website">
+        <meta property="og:locale" content="ru_RU">
+        {% endblock %}
+        <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='images/favicon-32x32.png') }}">
+        <link rel="icon" type="image/png" sizes="16x16" href="{{ url_for('static', filename='images/favicon-16x16.png') }}">
+        <link rel="apple-touch-icon" sizes="180x180" href="{{ url_for('static', filename='images/apple-touch-icon.png') }}">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+        {% block extra_head %}{% endblock %}
+    </head>
+    <body>
+        {% block header %}
+        <!-- HEADER -->
+        <header class="header" id="header">
+            <div class="header-wrap">
+                <a href="{{ url_for('index') }}" class="logo"> <img src="{{ url_for('static', filename='images/logo_yandex-pro.webp') }}" alt="Яндекс такси" class="logo-img"> <span>Яндекс такси</span> </a>
+                <nav class="nav">
+                    <a href="{{ url_for('index') }}#features">Преимущества</a>
+                    <a href="{{ url_for('index') }}#how">Как начать</a>
+                    <a href="{{ url_for('index') }}#income">Доход</a>
+                    <a href="{{ url_for('index') }}#faq">FAQ</a>
+                </nav>
+                <button data-open-form class="btn btn-y header-btn" style="padding:10px 24px;font-size:14px;">Подключиться</button>
+                <button class="burger" id="burger" aria-label="Меню">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </header>
+        <!-- MOBILE NAV -->
+        <div class="mob-nav" id="mobNav">
+            <button class="mob-close" id="mobClose">&times;</button>
+            <a href="{{ url_for('index') }}#features">Преимущества</a>
+            <a href="{{ url_for('index') }}#how">Как начать</a>
+            <a href="{{ url_for('index') }}#income">Доход</a>
+            <a href="{{ url_for('index') }}#faq">FAQ</a>
+            <button data-open-form class="btn btn-y btn-lg">Подключиться</button>
+        </div>
+        {% endblock %}
+
+        {% block content %}{% endblock %}
+
+        {% block footer %}
+        <!-- FOOTER -->
+        <footer class="footer">
+            <div class="container footer-inner">
+                <a href="{{ url_for('index') }}" class="logo"> <img src="{{ url_for('static', filename='images/logo_yandex-pro.webp') }}" alt="Яндекс такси" class="logo-img"> <span>Яндекс такси</span> </a>
+                <nav class="footer-links">
+                    <a href="{{ url_for('index') }}#features">Преимущества</a>
+                    <a href="{{ url_for('index') }}#how">Как начать</a>
+                    <a href="{{ url_for('index') }}#income">Доход</a>
+                    <a href="{{ url_for('index') }}#faq">FAQ</a>
+                    <a href="{{ url_for('privacy') }}">Политика конфиденциальности</a>
+                </nav>
+                <div class="footer-copy">&copy; 2026 Таксопарк Апельсин. Официальный партнер Яндекс Такси</div>
+            </div>
+            <div class="footer-credit">Сделано в <a href="https://razvitietaxi.ru" target="_blank" rel="noopener">Развитие Такси</a>
+            </div>
+        </footer>
+        {% endblock %}
+
+        {% include "messenger_widget.html" %}
+
+        {% block modal %}
+        <!-- FORM POPUP MODAL -->
+        <div class="modal-overlay" id="formModal">
+            <div class="modal-content">
+                <div class="form-card">
+                    <button class="modal-close" aria-label="Закрыть"><span class="material-symbols-rounded">close</span>
+                    </button>
+                    <h3>Оставить заявку в Таксопарк Апельсин</h3>
+                    <p>Менеджер перезвонит в течение 5 минут</p>
+                    <form class="application-form" autocomplete="off">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                        <div class="form-group">
+                            <label for="modal-name">Имя</label>
+                            <input type="text" id="modal-name" name="name" class="form-input ym-disable-keys" placeholder="Ваше имя" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="modal-phone">Телефон</label>
+                            <input type="tel" id="modal-phone" name="phone" class="form-input ym-disable-keys" data-tel-input placeholder="Введите телефон" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="modal-city">Город</label>
+                            <input type="text" id="modal-city" name="city" class="form-input ym-disable-keys" placeholder="Ваш город" required>
+                        </div>
+                        <label class="form-checkbox">
+                            <input type="checkbox" name="privacy" checked required>
+                            <span class="form-checkbox-text">Соглашаюсь с <a href="{{ url_for('privacy') }}">политикой конфиденциальности</a></span>
+                        </label>
+                        <button type="submit" class="btn btn-y btn-lg form-submit">Отправить заявку</button>
+                        {% include "form_messengers.html" %}
+                    </form>
+                    <div class="success-message">
+                        <div class="success-icon">
+                            <svg viewBox="0 0 40 40">
+                                <path d="M10 20 L17 27 L30 13"/>
+                            </svg>
+                        </div>
+                        <h4>Заявка отправлена!</h4>
+                        <p>Менеджер свяжется с вами в ближайшее время.</p>
+                    </div>
+                    <div class="error-message">
+                        <div class="error-inner">
+                            <div class="error-icon"><span class="material-symbols-rounded">error</span>
+                            </div>
+                            <div class="error-text">
+                                <h5>Произошла ошибка</h5>
+                                <p>Попробуйте ещё раз</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endblock %}
+
+        {% block scripts %}
+        <script src="{{ url_for('static', filename='js/form.js') }}"></script>
+        <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+        {% endblock %}
+
+        {% if metrika_id %}
+        <!-- Yandex.Metrika counter -->
+        <script type="text/javascript">
+            (function(m,e,t,r,i,k,a){
+                m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+                m[i].l=1*new Date();
+                for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+                k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+            })(window, document,'script','https://mc.yandex.ru/metrika/tag.js', 'ym');
+
+            window.METRIKA_ID = {{ metrika_id }};
+            ym({{ metrika_id }}, 'init', {webvisor:true, clickmap:true, referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+        </script>
+        <noscript><div><img src="https://mc.yandex.ru/watch/{{ metrika_id }}" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+        <!-- /Yandex.Metrika counter -->
+        {% endif %}
+    </body>
+</html>

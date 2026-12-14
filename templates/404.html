@@ -1,0 +1,188 @@
+{% extends "base.html" %}
+
+{% block title %}404 — Страница не найдена{% endblock %}
+{% block description %}Страница не найдена{% endblock %}
+{% block meta_robots %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+
+{% block extra_head %}
+<style>
+    .scene-404 {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 120px 16px 80px;
+        position: relative;
+        overflow: hidden;
+        min-height: 70vh;
+    }
+
+    .scene-404::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 4px;
+        height: 100%;
+        background: repeating-linear-gradient(
+            to bottom,
+            var(--y) 0px,
+            var(--y) 40px,
+            transparent 40px,
+            transparent 80px
+        );
+        opacity: 0.06;
+        animation: roadScroll 3s linear infinite;
+    }
+
+    @keyframes roadScroll {
+        from { background-position: 0 0; }
+        to { background-position: 0 80px; }
+    }
+
+    .scene-404::after {
+        content: '';
+        position: absolute;
+        width: 600px;
+        height: 600px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(255,200,6,0.07) 0%, transparent 70%);
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        pointer-events: none;
+        animation: orbPulse 6s ease-in-out infinite;
+    }
+
+    @keyframes orbPulse {
+        0%, 100% { opacity: 0.5; transform: translate(-50%, -50%) scale(1); }
+        50% { opacity: 1; transform: translate(-50%, -50%) scale(1.15); }
+    }
+
+    .content-404 {
+        position: relative;
+        z-index: 1;
+        text-align: center;
+        max-width: 600px;
+        animation: fadeUp 0.8s var(--ease) both;
+    }
+
+    .num-404 {
+        font-size: clamp(120px, 22vw, 220px);
+        font-weight: 800;
+        line-height: 1;
+        letter-spacing: -0.04em;
+        background: linear-gradient(180deg, var(--y) 0%, var(--y-dark) 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        position: relative;
+        margin-bottom: 8px;
+        animation: numReveal 1s var(--ease) both;
+        user-select: none;
+    }
+
+    @keyframes numReveal {
+        from { opacity: 0; transform: scale(0.85); filter: blur(10px); }
+        to { opacity: 1; transform: scale(1); filter: blur(0); }
+    }
+
+    .num-404::after {
+        content: '';
+        position: absolute;
+        bottom: -4px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80px;
+        height: 4px;
+        background: var(--y);
+        border-radius: 2px;
+        opacity: 0.6;
+    }
+
+    .title-404 {
+        font-size: clamp(22px, 4vw, 32px);
+        font-weight: 700;
+        margin: 24px 0 12px;
+        animation: fadeUp 0.8s var(--ease) 0.15s both;
+    }
+
+    .desc-404 {
+        font-size: 17px;
+        color: var(--gray);
+        line-height: 1.6;
+        margin-bottom: 40px;
+        animation: fadeUp 0.8s var(--ease) 0.25s both;
+    }
+
+    .taxi-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 72px;
+        height: 72px;
+        background: var(--dark-card);
+        border: 1px solid var(--dark-border);
+        border-radius: 20px;
+        margin-bottom: 24px;
+        animation: floatIcon 4s ease-in-out infinite, fadeUp 0.8s var(--ease) 0.05s both;
+    }
+
+    .taxi-icon .material-symbols-rounded {
+        font-size: 36px;
+        color: var(--y);
+    }
+
+    @keyframes floatIcon {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-10px); }
+    }
+
+    .actions-404 {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        flex-wrap: wrap;
+        animation: fadeUp 0.8s var(--ease) 0.35s both;
+    }
+
+    @media (max-width: 480px) {
+        .actions-404 { flex-direction: column; width: 100%; }
+        .actions-404 .btn { width: 100%; }
+    }
+</style>
+{% endblock %}
+
+{% block header %}
+<header class="header scrolled">
+    <div class="header-wrap">
+        <a href="{{ url_for('index') }}" class="logo">
+            <img src="{{ url_for('static', filename='images/logo_yandex-pro.webp') }}" alt="Яндекс такси" class="logo-img">
+            <span>Яндекс такси</span>
+        </a>
+        <a href="{{ url_for('index') }}" class="btn btn-y" style="padding:10px 24px;font-size:14px;">На главную</a>
+    </div>
+</header>
+{% endblock %}
+
+{% block content %}
+        <main class="scene-404">
+            <div class="content-404">
+                <div class="taxi-icon">
+                    <span class="material-symbols-rounded">wrong_location</span>
+                </div>
+                <div class="num-404">404</div>
+                <h1 class="title-404">Маршрут не найден</h1>
+                <p class="desc-404">Похоже, вы свернули не туда. Эта страница не существует или была&nbsp;перемещена. Вернитесь на главную, чтобы продолжить путь.</p>
+                <div class="actions-404">
+                    <a href="{{ url_for('index') }}" class="btn btn-y">На главную &rarr;</a>
+                    <a href="{{ url_for('index') }}#faq" class="btn btn-ghost">Частые вопросы</a>
+                </div>
+            </div>
+        </main>
+{% endblock %}
+
+{% block modal %}{% endblock %}
+{% block scripts %}{% endblock %}

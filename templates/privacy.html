@@ -1,0 +1,214 @@
+{% extends "base.html" %}
+
+{% block title %}Политика конфиденциальности{% endblock %}
+{% block description %}Политика конфиденциальности сайта. Информация о сборе, хранении и обработке персональных данных.{% endblock %}
+{% block meta_robots %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+
+{% block extra_head %}
+<style>
+    .privacy {
+        padding: 140px 0 80px;
+    }
+    .privacy-card {
+        background: var(--dark-card);
+        border: 1px solid var(--dark-border);
+        border-radius: var(--r-xl);
+        padding: 40px 24px;
+        max-width: 800px;
+        margin: 0 auto;
+    }
+    @media (min-width: 768px) {
+        .privacy-card { padding: 56px 48px; }
+        .privacy { padding: 160px 0 120px; }
+    }
+    .privacy-card h1 {
+        font-size: 28px;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        margin-bottom: 8px;
+    }
+    @media (min-width: 768px) {
+        .privacy-card h1 { font-size: 36px; }
+    }
+    .privacy-date {
+        font-size: 13px;
+        color: var(--gray);
+        margin-bottom: 36px;
+        padding-bottom: 24px;
+        border-bottom: 1px solid var(--dark-border);
+    }
+    .privacy-card h2 {
+        font-size: 18px;
+        font-weight: 700;
+        margin-top: 32px;
+        margin-bottom: 12px;
+        color: var(--y);
+    }
+    .privacy-card p {
+        font-size: 14px;
+        color: var(--gray-light);
+        line-height: 1.75;
+        margin-bottom: 12px;
+    }
+    .privacy-card ul {
+        list-style: disc;
+        padding-left: 20px;
+        margin-bottom: 12px;
+    }
+    .privacy-card li {
+        font-size: 14px;
+        color: var(--gray-light);
+        line-height: 1.75;
+        margin-bottom: 4px;
+    }
+    .privacy-back {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 32px;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--gray);
+        transition: color 0.3s;
+    }
+    .privacy-back:hover { color: var(--y); }
+    .privacy-back .material-symbols-rounded { font-size: 18px; }
+</style>
+{% endblock %}
+
+{% block header %}
+<header class="header scrolled" id="header">
+    <div class="header-wrap">
+        <a href="{{ url_for('index') }}" class="logo">
+            <img src="{{ url_for('static', filename='images/logo_yandex-pro.webp') }}" alt="Яндекс такси" class="logo-img">
+            <span>Яндекс такси</span>
+        </a>
+        <nav class="nav">
+            <a href="{{ url_for('index') }}#features">Преимущества</a>
+            <a href="{{ url_for('index') }}#how">Как начать</a>
+            <a href="{{ url_for('index') }}#income">Доход</a>
+            <a href="{{ url_for('index') }}#faq">FAQ</a>
+        </nav>
+        <a href="{{ url_for('index') }}#contact" class="btn btn-y header-btn" style="padding:10px 24px;font-size:14px;">Подключиться</a>
+        <button class="burger" id="burger" aria-label="Меню">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </div>
+</header>
+<!-- MOBILE NAV -->
+<div class="mob-nav" id="mobNav">
+    <button class="mob-close" id="mobClose">&times;</button>
+    <a href="{{ url_for('index') }}#features">Преимущества</a>
+    <a href="{{ url_for('index') }}#how">Как начать</a>
+    <a href="{{ url_for('index') }}#income">Доход</a>
+    <a href="{{ url_for('index') }}#faq">FAQ</a>
+    <a href="{{ url_for('index') }}#contact" class="btn btn-y btn-lg">Подключиться</a>
+</div>
+{% endblock %}
+
+{% block content %}
+        <section class="privacy">
+            <div class="container">
+                <a href="{{ url_for('index') }}" class="privacy-back">
+                    <span class="material-symbols-rounded">arrow_back</span>
+                    На главную
+                </a>
+                <div class="privacy-card">
+                    <h1>Политика конфиденциальности</h1>
+                    <div class="privacy-date">Дата последнего обновления: 4 апреля 2026 г.</div>
+
+                    <h2>1. Общие положения</h2>
+                    <p>Настоящая Политика конфиденциальности (далее — Политика) определяет порядок обработки и защиты персональных данных пользователей Сайта.</p>
+                    <p>Используя Сайт и предоставляя свои персональные данные, вы выражаете согласие с условиями настоящей Политики.</p>
+
+                    <h2>2. Какие данные мы собираем</h2>
+                    <p>При использовании Сайта мы можем собирать следующие данные:</p>
+                    <ul>
+                        <li>Имя</li>
+                        <li>Номер телефона</li>
+                        <li>Город проживания</li>
+                        <li>Технические данные: IP-адрес, тип браузера, операционная система, время посещения</li>
+                        <li>Файлы cookie и данные аналитики</li>
+                    </ul>
+
+                    <h2>3. Цели обработки данных</h2>
+                    <p>Персональные данные обрабатываются в следующих целях:</p>
+                    <ul>
+                        <li>Обработка заявок на подключение к таксопарку</li>
+                        <li>Связь с пользователем для консультации</li>
+                        <li>Улучшение качества работы Сайта</li>
+                        <li>Статистический анализ посещаемости</li>
+                    </ul>
+
+                    <h2>4. Защита данных</h2>
+                    <p>Мы принимаем необходимые организационные и технические меры для защиты персональных данных от неправомерного доступа, изменения, раскрытия или уничтожения.</p>
+                    <p>Доступ к персональным данным имеют только уполномоченные сотрудники, которые обязаны соблюдать конфиденциальность.</p>
+
+                    <h2>5. Передача данных третьим лицам</h2>
+                    <p>Мы не продаём и не передаём персональные данные третьим лицам, за исключением случаев:</p>
+                    <ul>
+                        <li>Передача заявки на электронную почту оператора</li>
+                        <li>Передача данных партнёру для подключения водителя</li>
+                        <li>Требования законодательства Российской Федерации</li>
+                        <li>Защита прав и интересов Оператора</li>
+                    </ul>
+
+                    <h2>6. Файлы cookie</h2>
+                    <p>Сайт использует файлы cookie для обеспечения корректной работы, персонализации контента и анализа трафика. Вы можете отключить cookie в настройках браузера, однако это может повлиять на функциональность Сайта.</p>
+
+                    <h2>7. Срок хранения данных</h2>
+                    <p>Персональные данные хранятся в течение срока, необходимого для достижения целей обработки, но не более 3 лет с момента последнего взаимодействия с пользователем.</p>
+
+                    <h2>8. Права пользователя</h2>
+                    <p>Вы имеете право:</p>
+                    <ul>
+                        <li>Запросить информацию о хранимых персональных данных</li>
+                        <li>Потребовать исправления неточных данных</li>
+                        <li>Потребовать удаления персональных данных</li>
+                        <li>Отозвать согласие на обработку данных</li>
+                    </ul>
+
+                    <h2>9. Изменения в Политике</h2>
+                    <p>Мы оставляем за собой право вносить изменения в настоящую Политику. Актуальная версия всегда доступна на данной странице. Рекомендуем периодически проверять Политику на наличие обновлений.</p>
+
+                    <h2>10. Контакты</h2>
+                    <p>По вопросам, связанным с обработкой персональных данных, вы можете связаться с нами через форму обратной связи на Сайте или по контактным данным, указанным на главной странице.</p>
+                </div>
+            </div>
+        </section>
+{% endblock %}
+
+{% block footer %}
+        <footer class="footer">
+            <div class="container footer-inner">
+                <a href="{{ url_for('index') }}" class="logo">
+                    <img src="{{ url_for('static', filename='images/logo_yandex-pro.webp') }}" alt="Яндекс такси" class="logo-img">
+                    <span>Яндекс такси</span>
+                </a>
+                <nav class="footer-links">
+                    <a href="{{ url_for('index') }}#features">Преимущества</a>
+                    <a href="{{ url_for('index') }}#how">Как начать</a>
+                    <a href="{{ url_for('index') }}#income">Доход</a>
+                    <a href="{{ url_for('index') }}#faq">FAQ</a>
+                    <a href="{{ url_for('privacy') }}">Политика конфиденциальности</a>
+                </nav>
+                <div class="footer-copy">&copy; 2026 Таксопарк Апельсин. Официальный партнер Яндекс Такси</div>
+            </div>
+            <div class="footer-credit">Сделано в <a href="https://razvitietaxi.ru" target="_blank" rel="noopener">Развитие Такси</a></div>
+        </footer>
+{% endblock %}
+
+{% block modal %}{% endblock %}
+
+{% block scripts %}
+        <script>
+            const burger = document.getElementById('burger');
+            const mobNav = document.getElementById('mobNav');
+            const mobClose = document.getElementById('mobClose');
+            burger.addEventListener('click', () => { mobNav.classList.add('open'); document.body.style.overflow = 'hidden'; });
+            mobClose.addEventListener('click', () => { mobNav.classList.remove('open'); document.body.style.overflow = ''; });
+            mobNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { mobNav.classList.remove('open'); document.body.style.overflow = ''; }));
+        </script>
+{% endblock %}

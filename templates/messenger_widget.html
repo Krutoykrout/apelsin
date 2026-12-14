@@ -1,0 +1,22 @@
+<details class="messenger-widget">
+    <summary class="messenger-toggle" aria-label="Написать нам в мессенджере">
+        <span class="material-symbols-rounded" aria-hidden="true">chat_bubble</span>
+    </summary>
+    <nav class="messenger-panel" aria-label="Связаться с нами">
+        <strong>Таксопарк Апельсин</strong>
+        <span class="messenger-phone">+7 (953) 572-00-99</span>
+        <a class="messenger-link messenger-telegram" href="https://t.me/+79535720099" target="_blank" rel="noopener noreferrer" aria-label="Написать в Telegram (в новой вкладке)">
+            <img src="{{ url_for('static', filename='images/messenger-telegram.svg') }}" width="24" height="24" alt="" aria-hidden="true">
+            Telegram
+        </a>
+        <a class="messenger-link messenger-whatsapp" data-goal="click_whatsapp" href="https://wa.me/79535720099" target="_blank" rel="noopener noreferrer" aria-label="Написать в WhatsApp (в новой вкладке)">
+            <img src="{{ url_for('static', filename='images/messenger-whatsapp.svg') }}" width="24" height="24" alt="" aria-hidden="true">
+            WhatsApp
+        </a>
+        {% if max_chat_url %}
+        <a class="messenger-link messenger-max" data-goal="click_max" href="{{ max_chat_url }}" target="_blank" rel="noopener noreferrer" aria-label="Написать в MAX (в новой вкладке)"><img src="{{ url_for('static', filename='images/messenger-max.svg') }}" width="24" height="24" alt="" aria-hidden="true">MAX</a>
+        {% else %}
+        <button class="messenger-link messenger-max" type="button" disabled title="Чат MAX скоро появится"><img src="{{ url_for('static', filename='images/messenger-max.svg') }}" width="24" height="24" alt="" aria-hidden="true">MAX · скоро</button>
+        {% endif %}
+    </nav>
+</details>

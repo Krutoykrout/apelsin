@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Ускоренное подключение к Яндекс.Такси{% endblock %}
+{% block description %}Заполните форму для ускоренного подключения к Яндекс.Такси и доступа к заказам.{% endblock %}
+{% block canonical %}<link rel="canonical" href="{{ site_domain|default('https://apelsin-taxi.ru') }}/connect">{% endblock %}
+
+{% block content %}
+        <section class="connect-page">
+            <div class="container">
+                <div class="connect-card form-card reveal">
+                    <h1 class="section-title">Ускоренное подключение</h1>
+                    <p>Вы можете ускорить процесс подключения к Яндекс.Такси, не дожидаясь связи с нашим менеджером. Для этого достаточно заполнить форму, представленную ниже. Система автоматически подключит вас и предоставит доступ к заказам.</p>
+                    <p>Остались вопросы? Свяжитесь с нами по номеру <a href="tel:+79535720099">+79535720099</a></p>
+                    <div class="connect-frame">
+                        <iframe
+                          sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"
+                          width="600"
+                          height="600"
+                          src="https://forms.fleet.yandex.ru/forms?ref_id=6eb7220fafdf4693a378cdb08d708f0d&iframe=true&lang=ru"
+                        ></iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+{% endblock %}
